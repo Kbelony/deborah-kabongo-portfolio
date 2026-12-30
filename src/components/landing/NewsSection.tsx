@@ -3,7 +3,7 @@ import { motion } from "framer-motion";
 import { Link } from "react-router-dom";
 import { news } from "@/data/news";
 
-const articles = news;
+const articles = news.slice(0, 3);
 
 export function NewsSection() {
   return (
@@ -26,7 +26,7 @@ export function NewsSection() {
         </div>
       </div>
 
-      <div className="mt-[52px] grid gap-12 md:grid-cols-3 md:gap-10 lg:mt-16">
+      <div className="mt-[52px] grid grid-cols-3 gap-3 md:gap-10 lg:mt-16">
         {articles.map((article, idx) => (
           <motion.div
             key={article.slug}
@@ -35,8 +35,10 @@ export function NewsSection() {
             viewport={{ once: true, amount: 0.3 }}
             transition={{ delay: idx * 0.1, duration: 0.6, ease: [0.23, 1, 0.32, 1] }}
           >
-            <Link
-              to={`/news/${article.slug}`}
+            <a
+              href={article.url}
+              target="_blank"
+              rel="noreferrer"
               className="group block"
               data-cursor="focus"
             >
@@ -51,15 +53,18 @@ export function NewsSection() {
                 <SkeletonImage
                   src={article.image}
                   alt={article.title}
-                  wrapperClassName="aspect-[437/292] w-full"
+                  wrapperClassName="aspect-[9/16] w-full"
                   className="h-full w-full object-cover"
                 />
               </div>
             </div>
-            <h3 className="font-display mt-6 text-xl leading-6">
+            <p className="font-dm mt-3 whitespace-pre-line break-words text-sm leading-[1.2] text-greyText md:mt-6 md:text-base">
+              {article.excerpt}
+            </p>
+            <h3 className="font-display mt-2 text-sm leading-5 md:text-xl md:leading-6">
               {article.title}
             </h3>
-            </Link>
+            </a>
           </motion.div>
         ))}
       </div>
