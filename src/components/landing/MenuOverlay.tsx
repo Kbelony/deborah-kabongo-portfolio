@@ -1,6 +1,8 @@
 import { AnimatePresence, motion } from "framer-motion";
 import { useNavigate } from "react-router-dom";
 import { goToSection } from "@/lib/smoothScroll";
+import { contact, hasContact } from "@/data/contact";
+import { newsPublished } from "@/data/news";
 
 interface MenuOverlayProps {
   open: boolean;
@@ -13,7 +15,10 @@ const menuEntries = [
   { label: "About", id: "about" },
   { label: "News", id: "news" },
   { label: "Contact", id: "contact" },
-];
+].filter(
+  (l) =>
+    (l.id !== "contact" || hasContact) && (l.id !== "news" || newsPublished),
+);
 
 export function MenuOverlay({ open, onClose }: MenuOverlayProps) {
   const navigate = useNavigate();
@@ -71,15 +76,13 @@ export function MenuOverlay({ open, onClose }: MenuOverlayProps) {
               ))}
             </nav>
             <div className="font-dm space-y-6 text-base text-deep lg:text-right">
-              <div>
-                <p className="text-2xl font-bold">/Contact Info</p>
-                <p className="text-greyText">hello@dk-shop.com</p>
-                <p className="text-greyText">+00 000 000 000</p>
-              </div>
-              <div>
-                <p className="text-2xl font-bold">/Studio</p>
-                <p className="text-greyText">By appointment only</p>
-              </div>
+              {hasContact && (
+                <div>
+                  <p className="text-2xl font-bold">/Contact Info</p>
+                  {contact.email && <p className="text-greyText">{contact.email}</p>}
+                  {contact.phone && <p className="text-greyText">{contact.phone}</p>}
+                </div>
+              )}
             </div>
           </div>
         </motion.div>

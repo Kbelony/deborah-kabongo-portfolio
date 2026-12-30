@@ -1,13 +1,18 @@
 import { useNavigate } from "react-router-dom";
 import { SkeletonImage } from "@/components/ui/skeleton-image";
 import { goToSection } from "@/lib/smoothScroll";
+import { contact, hasContact } from "@/data/contact";
+import { newsPublished } from "@/data/news";
 
 const links = [
   { label: "Collection", id: "bakes" },
   { label: "About", id: "about" },
   { label: "News", id: "news" },
   { label: "Contact", id: "contact" },
-];
+].filter(
+  (l) =>
+    (l.id !== "contact" || hasContact) && (l.id !== "news" || newsPublished),
+);
 
 export function Footer() {
   const navigate = useNavigate();
@@ -28,20 +33,13 @@ export function Footer() {
         </nav>
 
         <div className="font-dm space-y-4 text-base leading-[1.2] text-greyText">
-          <div>
-            <p className="text-2xl font-bold leading-[1.2] text-deep">/Contact Info</p>
-            <p className="mt-2">hello@dk-shop.com</p>
-            <p>+00 000 000 000</p>
-          </div>
-          <div>
-            <p className="text-2xl font-bold leading-[1.2] text-deep">/Studio</p>
-            <p className="mt-2">By appointment only</p>
-          </div>
-          <div>
-            <p className="text-2xl font-bold leading-[1.2] text-deep">/Fittings</p>
-            <p className="mt-2">Photo shoots and fittings</p>
-            <p>on request</p>
-          </div>
+          {hasContact && (
+            <div>
+              <p className="text-2xl font-bold leading-[1.2] text-deep">/Contact Info</p>
+              {contact.email && <p className="mt-2">{contact.email}</p>}
+              {contact.phone && <p>{contact.phone}</p>}
+            </div>
+          )}
         </div>
 
         <SkeletonImage
@@ -54,8 +52,11 @@ export function Footer() {
 
       <div className="font-dm mt-6 grid grid-cols-2 gap-y-4 text-xs uppercase text-greyText lg:grid-cols-[284px_1fr_500px_auto]">
         <div className="col-span-2 flex gap-6 lg:col-span-1">
-          <a href="#">Instagram</a>
-          <a href="#">Newsletter</a>
+          {contact.instagram && (
+            <a href={contact.instagram} target="_blank" rel="noreferrer">
+              Instagram
+            </a>
+          )}
         </div>
         <span className="hidden lg:block" />
         <span>© {new Date().getFullYear()} Deborah Kabongo</span>

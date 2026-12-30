@@ -14,8 +14,7 @@ export function CreatorIntroSection() {
         </p>
         <p className="font-dm mt-3 max-w-[560px] text-base leading-[1.2] text-greyText">
           She designs, cuts and sews each look herself, then shares it in
-          photo shoots with models. This is a first look at her work, and
-          her own words will replace this text soon.
+          photo shoots with models.
         </p>
       </div>
     </section>

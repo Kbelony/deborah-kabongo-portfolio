@@ -1,14 +1,15 @@
 import { useEffect, useState } from "react";
-import { Routes, Route, useLocation } from "react-router-dom";
+import { Routes, Route, Navigate, useLocation } from "react-router-dom";
 import { ThemeProvider } from "./components/ui/theme-provider";
 import { AppLayout } from "./components/landing/AppLayout";
 import { Navbar } from "./components/landing/Navbar";
 import { HeroIntroSection } from "./components/landing/HeroIntroSection";
 import { BehindDoughSection } from "./components/landing/BehindDoughSection";
 import { CreatorIntroSection } from "./components/landing/CreatorIntroSection";
-import { NewsListPage, NewsArticlePage } from "./components/news/NewsPages";
+import { NewsListPage } from "./components/news/NewsPages";
 import { OriginHeroSection } from "./components/landing/OriginHeroSection";
 import { NewsSection } from "./components/landing/NewsSection";
+import { newsPublished } from "./data/news";
 import { Footer } from "./components/landing/Footer";
 import { CustomCursor } from "./components/landing/CustomCursor";
 import { GalleryPage } from "./components/gallery/GalleryPage";
@@ -24,7 +25,7 @@ function LandingPage({
       <BehindDoughSection />
       <CreatorIntroSection />
       <OriginHeroSection onOverlayToggle={onOverlayToggle} />
-      <NewsSection />
+      {newsPublished && <NewsSection />}
       <Footer />
     </AppLayout>
   );
@@ -53,8 +54,12 @@ function App() {
               element={<LandingPage onOverlayToggle={setOriginOverlay} />}
             />
             <Route path="/gallery/:id" element={<GalleryPage />} />
-            <Route path="/news" element={<NewsListPage />} />
-            <Route path="/news/:slug" element={<NewsArticlePage />} />
+            {newsPublished && (
+              <>
+                <Route path="/news" element={<NewsListPage />} />
+              </>
+            )}
+            <Route path="*" element={<Navigate to="/" replace />} />
           </Routes>
           <CustomCursor />
         </div>
